@@ -1,0 +1,19 @@
+{
+  "command.upload": "Upload with Aktar",
+  "command.uploadFile": "Upload a File…",
+  "command.shareSelection": "Share Selection as a Link",
+  "command.recentUploads": "Recent Uploads",
+  "command.chooseDestination": "Choose Where Uploads Go",
+  "command.setUp": "Set Up",
+  "command.connectApp": "Connect to the Aktar App",
+  "command.disconnectApp": "Disconnect from the Aktar App",
+  "command.addFromTransfer": "Add a Destination from a Transfer Link",
+  "command.addManually": "Add a Destination Manually",
+  "command.removeDestination": "Remove a Destination",
+  "command.usePasteByDefault": "Upload Pasted and Dropped Files by Default",
+  "command.stopPasteByDefault": "Stop Uploading Pasted and Dropped Files by Default",
+  "config.pathTemplate": "Where uploads go in the bucket when they're sent with keys on this computer, for example `docs/{workspace}/{year}/{short}.{ext}`. Empty uses the destination's own path. Uploads through the Aktar app always use the app's path. Variables: `{workspace}` `{document}` `{documentFolder}` `{year}` `{month}` `{day}` `{date}` `{time}` `{short}` `{filename}` `{ext}` `{uuid}` `{random}` `{sha256}`.",
+  "config.removeLocation": "Remove the location from photos before they're uploaded.",
+  "config.copyLinkAfterUpload": "Copy the link after uploading from the Explorer or sharing a selection. Pasted and dropped files always go into the document.",
+  "config.showStatusBar": "Show where uploads go in the status bar."
+}

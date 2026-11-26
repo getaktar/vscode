@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0
+
+First release.
+
+- Paste and drop files into any editor and choose "Upload to your bucket with Aktar": Markdown links, HTML tags or bare URLs, depending on the file.
+- Upload files from the Explorer and the editor tab menu; the links are copied.
+- Share the selection (or the whole file) as a UTF-8 text link.
+- Recent uploads, to copy a link again.
+- Use the Aktar app's destinations through its local API (keys stay in the app), add one with a transfer link from any Aktar app, or enter it by hand (keys in the system keychain).
+- English and Turkish.

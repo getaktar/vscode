@@ -1,0 +1,19 @@
+{
+  "command.upload": "Aktar ile Yükle",
+  "command.uploadFile": "Dosya Yükle…",
+  "command.shareSelection": "Seçimi Link Olarak Paylaş",
+  "command.recentUploads": "Son Yüklemeler",
+  "command.chooseDestination": "Yüklemelerin Gideceği Yeri Seç",
+  "command.setUp": "Kur",
+  "command.connectApp": "Aktar Uygulamasına Bağlan",
+  "command.disconnectApp": "Aktar Uygulamasıyla Bağlantıyı Kes",
+  "command.addFromTransfer": "Aktarım Linkiyle Hedef Ekle",
+  "command.addManually": "Elle Hedef Ekle",
+  "command.removeDestination": "Hedef Kaldır",
+  "command.usePasteByDefault": "Yapıştırılan ve Sürüklenen Dosyaları Varsayılan Olarak Yükle",
+  "command.stopPasteByDefault": "Yapıştırılan ve Sürüklenen Dosyaları Varsayılan Olarak Yüklemeyi Bırak",
+  "config.pathTemplate": "Bu bilgisayardaki anahtarlarla gönderilen yüklemelerin bucket’taki yeri, örneğin `docs/{workspace}/{year}/{short}.{ext}`. Boş bırakılırsa hedefin kendi yolu kullanılır. Aktar uygulaması üzerinden giden yüklemeler her zaman uygulamanın yolunu kullanır. Değişkenler: `{workspace}` `{document}` `{documentFolder}` `{year}` `{month}` `{day}` `{date}` `{time}` `{short}` `{filename}` `{ext}` `{uuid}` `{random}` `{sha256}`.",
+  "config.removeLocation": "Fotoğraflar yüklenmeden önce konum bilgisini sil.",
+  "config.copyLinkAfterUpload": "Explorer’dan yükleme ya da seçim paylaşma sonrası linki kopyala. Yapıştırılan ve sürüklenen dosyaların linki her zaman belgeye yazılır.",
+  "config.showStatusBar": "Yüklemelerin nereye gittiğini durum çubuğunda göster."
+}

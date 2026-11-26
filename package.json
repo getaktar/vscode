@@ -1,0 +1,208 @@
+{
+  "name": "aktar",
+  "displayName": "Aktar: Upload to S3, R2 and B2",
+  "description": "Paste or drop a screenshot or any file into the editor and get a link from your own S3, Cloudflare R2 or Backblaze B2 bucket. Share code as a link, upload from the Explorer.",
+  "version": "0.1.0",
+  "publisher": "getaktar",
+  "license": "MIT",
+  "author": "Mert Topuz",
+  "icon": "images/icon.png",
+  "homepage": "https://getaktar.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getaktar/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/getaktar/vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "s3",
+    "r2",
+    "cloudflare",
+    "backblaze",
+    "b2",
+    "upload",
+    "image",
+    "screenshot",
+    "paste image",
+    "markdown",
+    "share",
+    "minio",
+    "image hosting"
+  ],
+  "galleryBanner": {
+    "color": "#0B0B0C",
+    "theme": "dark"
+  },
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "aktar.upload",
+        "title": "%command.upload%",
+        "category": "Aktar",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "aktar.uploadFile",
+        "title": "%command.uploadFile%",
+        "category": "Aktar"
+      },
+      {
+        "command": "aktar.shareSelection",
+        "title": "%command.shareSelection%",
+        "category": "Aktar"
+      },
+      {
+        "command": "aktar.recentUploads",
+        "title": "%command.recentUploads%",
+        "category": "Aktar"
+      },
+      {
+        "command": "aktar.chooseDestination",
+        "title": "%command.chooseDestination%",
+        "category": "Aktar"
+      },
+      {
+        "command": "aktar.setUp",
+        "title": "%command.setUp%",
+        "category": "Aktar"
+      },
+      {
+        "command": "aktar.connectApp",
+        "title": "%command.connectApp%",
+        "category": "Aktar"
+      },
+      {
+        "command": "aktar.disconnectApp",
+        "title": "%command.disconnectApp%",
+        "category": "Aktar"
+      },
+      {
+        "command": "aktar.addFromTransfer",
+        "title": "%command.addFromTransfer%",
+        "category": "Aktar"
+      },
+      {
+        "command": "aktar.addManually",
+        "title": "%command.addManually%",
+        "category": "Aktar"
+      },
+      {
+        "command": "aktar.removeDestination",
+        "title": "%command.removeDestination%",
+        "category": "Aktar"
+      },
+      {
+        "command": "aktar.usePasteByDefault",
+        "title": "%command.usePasteByDefault%",
+        "category": "Aktar"
+      },
+      {
+        "command": "aktar.stopPasteByDefault",
+        "title": "%command.stopPasteByDefault%",
+        "category": "Aktar"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "aktar.upload",
+          "when": "!explorerResourceIsFolder",
+          "group": "7_modification@9"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "aktar.upload",
+          "when": "resourceScheme == file",
+          "group": "1_cutcopypaste@9"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "aktar.shareSelection",
+          "group": "9_cutcopypaste@9"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "aktar.upload",
+          "when": "resourceScheme == file"
+        },
+        {
+          "command": "aktar.shareSelection",
+          "when": "editorIsOpen"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Aktar",
+      "properties": {
+        "aktar.pathTemplate": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.pathTemplate%"
+        },
+        "aktar.removeLocation": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.removeLocation%"
+        },
+        "aktar.copyLinkAfterUpload": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.copyLinkAfterUpload%"
+        },
+        "aktar.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.showStatusBar%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "dev": "node esbuild.config.mjs",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"test/**/*.test.ts\"",
+    "check": "pnpm build && pnpm test && node scripts/check-ported.mjs",
+    "check:ported": "node scripts/check-ported.mjs",
+    "package": "pnpm build && vsce package --no-dependencies",
+    "vscode:prepublish": "pnpm build",
+    "test:e2e": "node e2e/run.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/vscode": "1.97.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "0.28.2",
+    "ovsx": "^1.4.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.4.0"
+  },
+  "packageManager": "pnpm@12.11.2"
+}
