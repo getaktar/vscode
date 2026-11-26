@@ -30,7 +30,6 @@
   "Use It": "Kullan",
   "The Aktar CLI on this computer is already connected to the app. Use the same connection?": "Bu bilgisayardaki Aktar CLI uygulamaya zaten bağlı. Aynı bağlantı kullanılsın mı?",
   "Paste a Token": "Token Yapıştır",
-  "In Aktar, open Settings > Integrations, turn on the local API and copy the token.": "Aktar’da Ayarlar > Entegrasyonlar’ı aç, yerel API’yi açıp token’ı kopyala.",
   "That doesn’t look like an Aktar token.": "Bu bir Aktar token’ına benzemiyor.",
   "Connecting to Aktar…": "Aktar’a bağlanılıyor…",
   "Connected to Aktar {0}. 1 destination is ready.": "Aktar {0}’a bağlanıldı. 1 hedef hazır.",
@@ -87,5 +86,6 @@
   "The endpoint URL is not valid.": "Endpoint adresi geçerli değil.",
   "The storage provider didn’t answer in time.": "Depolama sağlayıcısı zamanında yanıt vermedi.",
   "The provider didn’t confirm part {0}.": "Sağlayıcı {0}. parçayı onaylamadı.",
-  "“{0}” is used through the Aktar app. Open Aktar and try again.": "“{0}” Aktar uygulaması üzerinden kullanılıyor. Aktar’ı açıp tekrar dene."
+  "“{0}” is used through the Aktar app. Open Aktar and try again.": "“{0}” Aktar uygulaması üzerinden kullanılıyor. Aktar’ı açıp tekrar dene.",
+  "In Aktar, open Settings > Integrations, turn on Allow local connections and copy the token.": "Aktar’da Ayarlar > Entegrasyonlar’ı aç, Yerel bağlantılara izin ver’i açıp token’ı kopyala."
 }

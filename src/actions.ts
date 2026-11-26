@@ -243,7 +243,7 @@ export class Actions {
     if (!token) {
       token = await vscode.window.showInputBox({
         title: t('Connect to the Aktar App'),
-        prompt: t('In Aktar, open Settings > Integrations, turn on the local API and copy the token.'),
+        prompt: t('In Aktar, open Settings > Integrations, turn on Allow local connections and copy the token.'),
         password: true,
         ignoreFocusOut: true,
         validateInput: (value) => (value.trim() === '' || isAppToken(value) ? null : t('That doesn’t look like an Aktar token.')),

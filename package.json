@@ -2,7 +2,7 @@
   "name": "aktar",
   "displayName": "Aktar: Upload to S3, R2 and B2",
   "description": "Paste or drop a screenshot or any file into the editor and get a link from your own S3, Cloudflare R2 or Backblaze B2 bucket. Share code as a link, upload from the Explorer.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "getaktar",
   "license": "MIT",
   "author": "Mert Topuz",
