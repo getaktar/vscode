@@ -2,3 +2,8 @@
 # fail a CI install on unapproved ones). esbuild's only fetches its binary.
 allowBuilds:
   esbuild: true
+
+# @vscode/vsce 4.1.1 pins minimatch 10, which has an advisory on glob
+# parts (fixed in 11.0.1). vsce only uses it to match .vscodeignore lines.
+overrides:
+  "@vscode/vsce>minimatch": ^11.0.1
