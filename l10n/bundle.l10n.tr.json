@@ -57,6 +57,8 @@
   "Add Anyway": "Yine de Ekle",
   "Uploads work, but a test file couldn’t be opened from the public URL. Links may not open for others.": "Yükleme çalışıyor ama deneme dosyası herkese açık adresten açılamadı. Linkler başkaları için açılmayabilir.",
   "through the Aktar app": "Aktar uygulaması üzerinden",
+  "{0}, through the Aktar app": "{0}, Aktar uygulaması üzerinden",
+  "Custom Uploader": "Özel Yükleyici",
   "Add a Destination…": "Hedef Ekle…",
   "Uploads go to…": "Yüklemeler şuraya gitsin…",
   "Remove which destination from VS Code?": "Hangi hedef VS Code’dan kaldırılsın?",

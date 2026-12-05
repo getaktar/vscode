@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 
-import type { AppBridge } from './bridge/bridge.ts';
+import { appKindName, type AppBridge } from './bridge/bridge.ts';
 import { isAppToken } from './bridge/cliConfig.ts';
 import { DEFAULT_PORT } from './bridge/appClient.ts';
 import { t } from './core/i18n.ts';
@@ -384,11 +384,16 @@ export class Actions {
     await this.offerPasteDefault();
   }
 
+  private appDescription(kind: string | undefined): string {
+    const name = appKindName(kind);
+    return name ? t('{0}, through the Aktar app', name) : t('through the Aktar app');
+  }
+
   private destinationItems() {
     const current = this.store.defaultDestination();
     return this.store.all().map((d) => ({
       label: `${d.id === current?.id ? '$(check) ' : ''}${d.name}`,
-      description: d.fromApp ? t('through the Aktar app') : presetDisplayName(d.preset),
+      description: d.fromApp ? this.appDescription(d.appKind) : presetDisplayName(d.preset),
       detail: d.publicBaseURL,
       destination: d,
     }));

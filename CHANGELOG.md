@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Destinations from the Aktar app that aren't S3 buckets are labelled as what they are: Custom Uploader, WebDAV or SFTP.
+
 ## 0.1.1
 
 - Connecting to the Aktar app names the setting to turn on the way the app does: Settings > Integrations > Allow local connections.
