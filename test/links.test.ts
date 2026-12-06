@@ -3,6 +3,7 @@ import { test } from 'node:test';
 
 import { resolveContentType, wantsCharset, isValidUTF8 } from '../src/core/contentType.ts';
 import { cliConfigPath, isAppToken } from '../src/bridge/cliConfig.ts';
+import { appKindName } from '../src/bridge/bridge.ts';
 import { formatLink, joinLinks, linkStyleFor, markdownLabel, markdownTarget, pastedName, snippetName } from '../src/links.ts';
 
 test('link style follows the language', () => {
@@ -54,4 +55,25 @@ test('the CLI connection file and token format', () => {
   assert.equal(cliConfigPath('linux', { XDG_CONFIG_HOME: '/x' }, '/home/a'), '/x/aktar/cli.json');
   assert.equal(isAppToken('0123456789abcdef0123456789abcdef'), true);
   assert.equal(isAppToken('not a token'), false);
+});
+
+test('app destinations are named by their kind, or their preset when it says more', () => {
+  assert.deepEqual(
+    [
+      ['s3', 'cloudflareR2'],
+      ['webdav', 'webdav'],
+      ['webdav', 'nextcloud'],
+      ['ftp', 'ftp'],
+      ['ftp', 'ftps'],
+      ['scp', 'scp'],
+      ['github', 'github'],
+      ['immich', 'immich'],
+      ['pcloud', 'pcloud'],
+      ['local', 'localFolder'],
+      ['http', 'customHTTP'],
+      ['http', 'imgur'],
+      ['teleport', 'teleport'],
+    ].map(([kind, provider]) => appKindName(kind, provider)),
+    [null, 'WebDAV', 'Nextcloud', 'FTP', 'FTPS', 'SCP', 'GitHub', 'Immich', 'pCloud', 'Folder', 'Custom Uploader', 'Imgur', null],
+  );
 });

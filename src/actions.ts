@@ -384,8 +384,8 @@ export class Actions {
     await this.offerPasteDefault();
   }
 
-  private appDescription(kind: string | undefined): string {
-    const name = appKindName(kind);
+  private appDescription(kind: string | undefined, provider?: string): string {
+    const name = appKindName(kind, provider);
     return name ? t('{0}, through the Aktar app', name) : t('through the Aktar app');
   }
 
@@ -393,7 +393,7 @@ export class Actions {
     const current = this.store.defaultDestination();
     return this.store.all().map((d) => ({
       label: `${d.id === current?.id ? '$(check) ' : ''}${d.name}`,
-      description: d.fromApp ? this.appDescription(d.appKind) : presetDisplayName(d.preset),
+      description: d.fromApp ? this.appDescription(d.appKind, d.appProvider) : presetDisplayName(d.preset),
       detail: d.publicBaseURL,
       destination: d,
     }));

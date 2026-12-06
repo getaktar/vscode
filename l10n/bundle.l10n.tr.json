@@ -89,5 +89,6 @@
   "The storage provider didn’t answer in time.": "Depolama sağlayıcısı zamanında yanıt vermedi.",
   "The provider didn’t confirm part {0}.": "Sağlayıcı {0}. parçayı onaylamadı.",
   "“{0}” is used through the Aktar app. Open Aktar and try again.": "“{0}” Aktar uygulaması üzerinden kullanılıyor. Aktar’ı açıp tekrar dene.",
-  "In Aktar, open Settings > Integrations, turn on Allow local connections and copy the token.": "Aktar’da Ayarlar > Entegrasyonlar’ı aç, Yerel bağlantılara izin ver’i açıp token’ı kopyala."
+  "In Aktar, open Settings > Integrations, turn on Allow local connections and copy the token.": "Aktar’da Ayarlar > Entegrasyonlar’ı aç, Yerel bağlantılara izin ver’i açıp token’ı kopyala.",
+  "Folder": "Klasör"
 }
