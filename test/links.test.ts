@@ -55,6 +55,8 @@ test('the CLI connection file and token format', () => {
   assert.equal(cliConfigPath('linux', { XDG_CONFIG_HOME: '/x' }, '/home/a'), '/x/aktar/cli.json');
   assert.equal(isAppToken('0123456789abcdef0123456789abcdef'), true);
   assert.equal(isAppToken('not a token'), false);
+  assert.equal(isAppToken('akt_' + 'Ab9_-'.repeat(8) + 'xyz'), true);
+  assert.equal(isAppToken('akt_short'), false);
 });
 
 test('app destinations are named by their kind, or their preset when it says more', () => {
