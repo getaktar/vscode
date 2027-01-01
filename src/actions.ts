@@ -3,6 +3,7 @@ import * as vscode from 'vscode';
 import { appKindName, type AppBridge } from './bridge/bridge.ts';
 import { isAppToken } from './bridge/cliConfig.ts';
 import { DEFAULT_PORT } from './bridge/appClient.ts';
+import { FILES_AT_ONCE, runLimited } from './core/batch.ts';
 import { t } from './core/i18n.ts';
 import { formatTransferCodeInput, looksLikeTransferLink, openTransfer, parseTransferLink, TransferError } from './core/transfer.ts';
 import { normalizeBaseURL } from './core/publicUrl.ts';
@@ -93,15 +94,15 @@ export class Actions {
   }
 
   /**
-   * Uploads files one after another, with a notification that can stop
-   * what hasn't gone up yet. Returns what went up (in order), or null when
+   * Uploads a few files at once, with a notification that can stop what
+   * hasn't started yet. Returns what went up (in order), or null when
    * nothing could start.
    */
   async uploadPending(files: PendingFile[], document: vscode.TextDocument | undefined, token?: vscode.CancellationToken): Promise<UploadedFile[] | null> {
     const destination = await this.destination();
     if (!destination) return null;
     const workspace = this.workspaceContext(document?.uri ?? files[0]?.uri);
-    const done: UploadedFile[] = [];
+    const done = new Array<UploadedFile | null>(files.length).fill(null);
     await vscode.window.withProgress(
       {
         location: vscode.ProgressLocation.Notification,
@@ -109,21 +110,26 @@ export class Actions {
         cancellable: true,
       },
       async (progress, cancel) => {
-        for (const [index, file] of files.entries()) {
-          if (cancel.isCancellationRequested || token?.isCancellationRequested) break;
-          if (files.length > 1) progress.report({ message: `${index + 1}/${files.length} ${file.name}`, increment: index === 0 ? 0 : 100 / files.length });
-          try {
-            const data = await file.data;
-            const uploaded = await this.uploads.upload(data, file.name, destination, workspace);
-            done.push(uploaded);
-            await this.remember(uploaded);
-          } catch (error) {
-            void vscode.window.showErrorMessage(t('Couldn’t upload {0}: {1}', file.name, errorMessage(error)));
-          }
-        }
+        const stopped = () => cancel.isCancellationRequested || token?.isCancellationRequested === true;
+        await runLimited(
+          files,
+          FILES_AT_ONCE,
+          async (file, index) => {
+            if (files.length > 1) progress.report({ message: `${index + 1}/${files.length} ${file.name}` });
+            try {
+              const uploaded = await this.uploads.upload(await file.data, file.name, destination, workspace);
+              done[index] = uploaded;
+              await this.remember(uploaded);
+            } catch (error) {
+              void vscode.window.showErrorMessage(t('Couldn’t upload {0}: {1}', file.name, errorMessage(error)));
+            }
+            if (files.length > 1) progress.report({ increment: 100 / files.length });
+          },
+          stopped,
+        );
       },
     );
-    return done;
+    return done.filter((uploaded) => uploaded !== null);
   }
 
   private async remember(uploaded: UploadedFile): Promise<void> {
